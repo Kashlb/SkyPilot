@@ -104,7 +104,7 @@ const atcScenarios={
  arrival:{name:'APPROACH',messages:['SkyPilot, simulated approach here. For this game exercise, acknowledge: “Arrival scenario received, SkyPilot.”','SkyPilot, readback received. Arrival communication exercise complete.']}
 };
 let activeAtc=null,atcStep=0,lastAtcMessage='';
-function speakAtc(message){lastAtcMessage=message;if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(message);u.rate=.88;u.pitch=.92;speechSynthesis.speak(u)}log('ATC: '+message,'atc')}
+function speakAtc(message){message=message.replace(/SkyPilot/g,aircraftCallsign);lastAtcMessage=message;if('speechSynthesis'in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(message);u.rate=.88;u.pitch=.92;speechSynthesis.speak(u)}log('ATC: '+message,'atc')}
 function listenAtc(){if(!activeAtc){speakAtc('SkyPilot, this is simulated air traffic control. Select a scenario button to begin a radio exercise.');return}let msg=activeAtc.messages[Math.min(atcStep,activeAtc.messages.length-1)];speakAtc(msg)}
 $('listenAtc').onclick=listenAtc;$('repeatAtc').onclick=()=>{if(lastAtcMessage){if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(lastAtcMessage))}log('ATC REPEAT: '+lastAtcMessage,'atc')}else listenAtc()};
 $('transmitReply').onclick=()=>{let reply=$('pilotReply').value.trim();if(!reply){$('radioHelp').textContent='Type a reply first, or use the microphone button.';return}log('YOU (PILOT): '+reply,'good');$('pilotReply').value='';if(!activeAtc){$('radioHelp').textContent='Choose a scenario first, then listen to the ATC message.';return}
