@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>SkyPilot — Citation X+</title>
-<link rel="stylesheet" href="https://unpkg.com/cesium@1.132.0/Build/Cesium/Widgets/widgets.css">
+<title>SkyPilot — Citation X+ Flight Deck</title>
+<link rel="stylesheet" href="https://unpkg.com/cesium@1.132.0/Build/Cesium/Widgets/widgets.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{color-scheme:dark;--bg:#07111c;--panel:#101d29;--line:#314657;--cyan:#63d9e9;--muted:#9db0bf;--green:#83e0b0;--amber:#ffc978}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111c;color:#eaf3f9;font:14px system-ui,Arial}button,input,select{font:inherit}button{background:#1a3041;border:1px solid #496174;color:#eef7fc;border-radius:8px;padding:9px 12px;font-weight:650}button:active{background:#27506a}button.primary{background:#087e91;border-color:#29b7c8}button.active{border-color:var(--cyan);color:var(--cyan)}#app{position:fixed;inset:0;background:#07111c}#world{position:absolute;inset:0;width:100%;height:100%}.cesium-viewer,.cesium-viewer-cesiumWidgetContainer,.cesium-widget{width:100%;height:100%}.cesium-viewer-bottom{display:none}
@@ -20,15 +20,15 @@ input[type=range]{width:100%;accent-color:#5ad4e5;min-height:24px;margin:3px 0 7
 </head>
 <body><div id="app">
 <div id="world"></div><div id="cockpitFrame"></div>
-<div class="topbar"><div><div class="brand">✈ <b>SKY</b>PILOT</div><div style="font-size:9px;color:#9db0bf;letter-spacing:1.5px">CITATION X+ • FLIGHT DECK</div></div><div class="topstats"><span class="chip" id="simClock">SIM 12:00</span><span class="chip" id="phase">CRUISE</span><span class="chip">N750CX</span></div><div class="topbuttons"><button id="fullBtn">⛶ Full screen</button></div></div>
-<div class="hud"><div class="readout"><small>INDICATED AIRSPEED</small><strong id="iasHud">450 KT</strong></div><div class="readout"><small>ALTITUDE</small><strong id="altHud">35,000 FT</strong></div><div class="readout"><small>HEADING</small><strong id="hdgHud">090°</strong></div><div class="readout"><small>VERTICAL SPEED</small><strong id="vsHud">0 FPM</strong></div></div>
+<div class="topbar"><div><div class="brand">✈ <b>SKY</b>PILOT</div><div style="font-size:9px;color:#9db0bf;letter-spacing:1.5px">CITATION X+ • RUNWAY 28 • FLIGHT DECK</div></div><div class="topstats"><span class="chip" id="simClock">SIM 12:00</span><span class="chip" id="phase">ON RUNWAY</span><span class="chip">N750CX</span></div><div class="topbuttons"><button id="fullBtn">⛶ Full screen</button></div></div>
+<div class="hud"><div class="readout"><small>INDICATED AIRSPEED</small><strong id="iasHud">0 KT</strong></div><div class="readout"><small>ALTITUDE</small><strong id="altHud">668 FT</strong></div><div class="readout"><small>HEADING</small><strong id="hdgHud">280°</strong></div><div class="readout"><small>VERTICAL SPEED</small><strong id="vsHud">0 FPM</strong></div></div>
 <button id="efbToggle">▣ FLIGHT PLAN / iPad</button>
 <div id="toast"></div>
 <div id="bottom">
  <section class="control"><div class="control-title">FLIGHT CONTROLS</div><label>ROLL / AILERON <output id="rollOut">0%</output></label><input id="roll" type="range" min="-100" max="100" value="0"><label>PITCH / ELEVATOR <output id="pitchOut">0%</output></label><input id="pitch" type="range" min="-100" max="100" value="0"><div class="hint">A / D or ← / → roll • ↑ / ↓ pitch</div></section>
- <section class="control"><div class="control-title">THRUST & SPEED</div><label>THROTTLE <output id="thrOut">72%</output></label><input id="throttle" type="range" min="0" max="100" value="72"><label>SPEED BRAKE <output id="sbOut">0%</output></label><input id="speedbrake" type="range" min="0" max="100" value="0"><div class="hint">W / S adjust thrust</div></section>
+ <section class="control"><div class="control-title">THRUST & SPEED</div><label>THROTTLE <output id="thrOut">72%</output></label><input id="throttle" type="range" min="0" max="100" value="72"><label>SPEED BRAKE <output id="sbOut">0%</output></label><input id="speedbrake" type="range" min="0" max="100" value="0"><div class="hint">W / S adjust thrust • release to hold</div></section>
  <section class="control"><div class="control-title">RUDDER & CONFIGURATION</div><label>RUDDER <output id="rudderOut">0%</output></label><input id="rudder" type="range" min="-100" max="100" value="0"><div class="mini-buttons"><button id="gear">GEAR UP</button><button id="flaps">FLAPS 0°</button><button id="ap">AP OFF</button></div><div class="hint">Z / X rudder • G gear • F flaps</div></section>
- <section class="control"><div class="control-title">FLIGHT INFORMATION</div><div class="leverrow"><div><label>VERTICAL TRIM</label><input id="trim" type="range" min="-50" max="50" value="0"></div><div><label>VIEW ZOOM</label><input id="zoom" type="range" min="60" max="150" value="100"></div></div><div class="mini-buttons"><button id="pause">Ⅱ PAUSE</button><button id="reset">RESET FLIGHT</button></div><div class="hint">Mouse / touch drag to look around • flight model is simulated</div></section>
+ <section class="control"><div class="control-title">FLIGHT INFORMATION</div><div class="leverrow"><div><label>VERTICAL TRIM</label><input id="trim" type="range" min="-50" max="50" value="0"></div><div><label>VIEW ZOOM</label><input id="zoom" type="range" min="60" max="150" value="100"></div></div><div class="mini-buttons"><button id="pause">Ⅱ PAUSE</button><button id="reset">RESET FLIGHT</button></div><div class="hint">Mouse / touch drag to look around • start on runway • simulated flight model</div></section>
 </div>
 <div id="efb"><div class="efbhead"><div><strong>SKYPILOT • ELECTRONIC FLIGHT BAG</strong><div style="font-size:10px;color:#a9bdcb">Flight planning • route • navigation</div></div><button id="closeEfb">✕ Close iPad</button></div><div class="efbbody"><div class="efbform">
  <div class="field"><label>DEPARTURE AIRPORT (ICAO)</label><input id="dep" value="KORD" maxlength="4"></div>
@@ -41,7 +41,7 @@ input[type=range]{width:100%;accent-color:#5ad4e5;min-height:24px;margin:3px 0 7
  <small style="color:#8298a8;font-size:10px">This is an in-game planning panel. Airport routing and navigation are simulated, not for real-world flight.</small>
  </div><div id="planMap"></div></div></div>
 </div>
-<script src="https://unpkg.com/cesium@1.132.0/Build/Cesium/Cesium.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://unpkg.com/cesium@1.132.0/Build/Cesium/Cesium.js"></script>
 <script>
 (function(){
 'use strict';
@@ -50,48 +50,55 @@ const airports={
 KORD:[41.9786,-87.9048],KJFK:[40.6413,-73.7781],KLAX:[33.9416,-118.4085],KDEN:[39.8561,-104.6737],KDFW:[32.8998,-97.0403],KATL:[33.6407,-84.4277],KSFO:[37.6213,-122.379],KSEA:[47.4502,-122.3088],KMIA:[25.7959,-80.287],KBOS:[42.3656,-71.0096],KMSP:[44.8848,-93.2223],KDTW:[42.2162,-83.3554],KPHX:[33.4342,-112.0116],KLAS:[36.084,-115.1537],KCLT:[35.214,-80.9431],KIAH:[29.9902,-95.3368],KSTL:[38.7487,-90.37],KMSY:[29.9934,-90.258],KPDX:[45.5898,-122.5951],KJAX:[30.4941,-81.6879],KMDW:[41.7868,-87.7522],KOMA:[41.3032,-95.8941],KDSM:[41.534,-93.6631],KCID:[41.8847,-91.7108],KALO:[42.5571,-92.4003],KGRB:[44.4851,-88.1296],KDLH:[46.8421,-92.1936],KRIC:[37.5052,-77.3197],KDCA:[38.8512,-77.0402],KIAD:[38.9531,-77.4565],KPHL:[39.8721,-75.2411],KEWR:[40.6895,-74.1745],KBWI:[39.1774,-76.6684],KSAN:[32.7338,-117.1933],KSJC:[37.3626,-121.929],KSLC:[40.7899,-111.9791],KABQ:[35.0402,-106.609],KBOI:[43.5644,-116.2228],KANC:[61.1744,-149.996],PHNL:[21.3187,-157.9225],EGLL:[51.47,-.4543],LFPG:[49.0097,2.5479],RJTT:[35.5494,139.7798],YSSY:[-33.9399,151.1753]
 };
 let viewer,planMap,planLine=null,planMarker=null;
-let lat=39.5,lon=-98.35,alt=10668,heading=90,ias=450,vs=0,roll=0,pitch=0,rudder=0,throttle=72,speedbrake=0,trim=0,gearDown=false,flaps=0,paused=false,ap=false,simSeconds=0,plan=null,camYaw=0,camPitch=0,lastFrame=0;
+let lat=41.9786,lon=-87.9048,alt=203.6,heading=280,ias=0,vs=0,roll=0,pitch=0,rudder=0,throttle=0,speedbrake=0,trim=0,gearDown=true,flaps=1,paused=false,ap=false,simSeconds=0,plan=null,camYaw=0,camPitch=0,lastFrame=0,planMap=null,planLine=null,planMarkers=[];
 const toRad=d=>d*Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.display='none',2600)}
 function fmt(v){return Math.round(v).toLocaleString('en-US')}
 function initWorld(){
- if(!window.Cesium){toast('3D world library did not load. Check internet and refresh.');return}
- viewer=new Cesium.Viewer('world',{animation:false,timeline:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,infoBox:false,selectionIndicator:false,shouldAnimate:true,imageryProvider:new Cesium.UrlTemplateImageryProvider({url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',credit:'Esri World Imagery'})});
- viewer.scene.globe.enableLighting=true;viewer.scene.skyAtmosphere.show=true;viewer.scene.fog.enabled=true;viewer.scene.screenSpaceCameraController.enableZoom=false;
+ if(!window.Cesium){toast('3D globe did not load. Check internet and refresh.');return}
+ viewer=new Cesium.Viewer('world',{animation:false,timeline:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,infoBox:false,selectionIndicator:false,shouldAnimate:true,terrainProvider:new Cesium.EllipsoidTerrainProvider(),imageryProvider:new Cesium.UrlTemplateImageryProvider({url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',credit:'© OpenStreetMap contributors',maximumLevel:19})});
+ viewer.scene.globe.baseColor=Cesium.Color.fromCssColorString('#142330');viewer.scene.globe.show=true;viewer.scene.skyAtmosphere.show=true;viewer.scene.fog.enabled=false;viewer.scene.screenSpaceCameraController.enableZoom=false;viewer.scene.screenSpaceCameraController.enableRotate=false;viewer.scene.screenSpaceCameraController.enableTilt=false;
  updateCamera();
 }
 function updateCamera(){
  if(!viewer)return;
- const h=alt,behind=toRad(heading+180+camYaw),camLat=lat+Math.sin(behind)*.0007,camLon=lon+Math.cos(behind)*.0007/Math.max(.2,Math.cos(toRad(lat)));
- const pos=Cesium.Cartesian3.fromDegrees(camLon,camLat,h+80);
- const dir=Cesium.Cartesian3.fromDegrees(lon+Math.sin(toRad(heading+camYaw))*.03,lat+Math.cos(toRad(heading+camYaw))*.03,h-100);
- viewer.camera.setView({destination:pos,orientation:{direction:Cesium.Cartesian3.normalize(Cesium.Cartesian3.subtract(dir,pos,new Cesium.Cartesian3()),new Cesium.Cartesian3()),up:Cesium.Cartesian3.UNIT_Z}});
+ const pos=Cesium.Cartesian3.fromDegrees(lon,lat,alt+2.2);
+ viewer.camera.setView({destination:pos,orientation:{heading:toRad(heading+camYaw),pitch:toRad(-2+camPitch),roll:0}});
 }
 function updateHud(){
  $('iasHud').textContent=fmt(ias)+' KT';$('altHud').textContent=fmt(alt*3.28084)+' FT';$('hdgHud').textContent=String(Math.round(heading+360)%360).padStart(3,'0')+'°';$('vsHud').textContent=(vs>=0?'+':'')+fmt(vs*196.85)+' FPM';
  $('rollOut').textContent=Math.round(roll)+'%';$('pitchOut').textContent=Math.round(pitch)+'%';$('thrOut').textContent=Math.round(throttle)+'%';$('sbOut').textContent=Math.round(speedbrake)+'%';$('rudderOut').textContent=Math.round(rudder)+'%';
- $('phase').textContent=alt<1000?'LOW ALTITUDE':ias<180?'SLOW FLIGHT':'CRUISE';$('simClock').textContent='SIM '+String(Math.floor(simSeconds/60)%24).padStart(2,'0')+':'+String(Math.floor(simSeconds)%60).padStart(2,'0');
+ $('phase').textContent=alt<210?'ON RUNWAY':alt<1000?'INITIAL CLIMB':ias<180?'SLOW FLIGHT':'AIRBORNE';$('simClock').textContent='SIM '+String(Math.floor(simSeconds/60)%24).padStart(2,'0')+':'+String(Math.floor(simSeconds)%60).padStart(2,'0');
 }
 function setRange(id,val){$(id).value=val;$(id).dispatchEvent(new Event('input',{bubbles:true}))}
 function flightStep(dt){
  if(paused)return;
  const bank=roll/100*35;
- heading=(heading+Math.tan(toRad(bank))*9.81/Math.max(60,ias*.5144)*180/Math.PI*dt+rudder*.012*dt+360)%360;
- const targetSpeed=160+throttle*4.25-speedbrake*1.65-(gearDown?35:0)-flaps*7;
- ias+=(targetSpeed-ias)*Math.min(1,dt*.11);
- const pitchTarget=pitch*.085+trim*.025;
- vs+=(pitchTarget-vs)*Math.min(1,dt*.45);
- alt=clamp(alt+vs*dt,100,15500);
+ heading=(heading+Math.tan(toRad(bank))*9.81/Math.max(12,ias*.5144)*180/Math.PI*dt+rudder*.012*dt+360)%360;
+ const targetSpeed=clamp(throttle*4.65-speedbrake*1.8-(gearDown&&ias>190?18:0)-flaps*4,0,520);
+ ias+=(targetSpeed-ias)*Math.min(1,dt*(ias<150?0.16:0.075));
+ const onGround=alt<=204.2;
+ const pitchTarget=pitch*.10+trim*.018;
+ if(onGround && (ias<145 || pitch<8)){alt=203.6;vs=0;}
+ else {vs+=(pitchTarget-vs)*Math.min(1,dt*.32);alt=clamp(alt+vs*dt,203.6,15500);}
  if(ap){roll*=.92;pitch=clamp((plan&&plan.altitude*0.3048>alt?18:plan&&plan.altitude*0.3048<alt?-18:0),-25,25);if(plan){const dLon=(plan.dest[1]-lon)*Math.cos(toRad(lat)),dLat=plan.dest[0]-lat;heading=(Math.atan2(dLon,dLat)*180/Math.PI+360)%360;}}
- const distance=ias*.514444*dt,hd=toRad(heading);lat+=Math.cos(hd)*distance/6371000*180/Math.PI;lon+=Math.sin(hd)*distance/(6371000*Math.max(.1,Math.cos(toRad(lat))))*180/Math.PI;
+ const distance=ias*.514444*dt,hd=toRad(heading);
+ if(!onGround || ias>0){lat+=Math.cos(hd)*distance/6371000*180/Math.PI;lon+=Math.sin(hd)*distance/(6371000*Math.max(.1,Math.cos(toRad(lat))))*180/Math.PI;}
  simSeconds+=dt;updateHud();updateCamera();
 }
 function frame(t){if(!lastFrame)lastFrame=t;const dt=Math.min(.1,(t-lastFrame)/1000);lastFrame=t;flightStep(dt);requestAnimationFrame(frame)}
 function airportPoint(code){return airports[code.toUpperCase()]||null}
-function openEfb(){ $('efb').classList.add('open');if(!planMap&&window.L){/* Leaflet intentionally not required; static route canvas below */}drawPlanMap()}
+function openEfb(){ $('efb').classList.add('open');setTimeout(()=>{drawPlanMap();if(planMap)planMap.invalidateSize()},120)}
 function drawPlanMap(){
- const c=$('planMap');let a=plan&&plan.dep||airportPoint($('dep').value)||[41.9786,-87.9048],b=plan&&plan.dest||airportPoint($('dest').value)||[40.6413,-73.7781];
- c.innerHTML='<svg viewBox="0 0 900 500" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="background:linear-gradient(145deg,#102c3c,#081724)"><path d="M0 350 Q180 220 330 310 T600 250 T900 100" stroke="#31566a" fill="none" stroke-width="30"/><path d="M0 90 Q200 180 390 100 T900 330" stroke="#24495c" fill="none" stroke-width="16"/><path d="M0 430 Q250 300 500 420 T900 370" stroke="#24495c" fill="none" stroke-width="10"/><path d="M'+(a[1]<b[1]?130:770)+' 220 L'+(a[1]<b[1]?770:130)+' 280" stroke="#61d9e8" stroke-width="4" stroke-dasharray="10 8" fill="none"/><circle cx="'+(a[1]<b[1]?130:770)+'" cy="220" r="9" fill="#8be2b0"/><circle cx="'+(a[1]<b[1]?770:130)+'" cy="280" r="9" fill="#ffc978"/><text x="24" y="35" fill="#dcecf5" font-size="18">ROUTE OVERVIEW • SCHEMATIC</text><text x="'+(a[1]<b[1]?150:790)+'" y="210" fill="#dcecf5" font-size="18">'+$('dep').value.toUpperCase()+'</text><text x="'+(a[1]<b[1]?790:150)+'" y="270" fill="#dcecf5" font-size="18">'+$('dest').value.toUpperCase()+'</text></svg>';
+ const c=$('planMap');if(!window.L){c.innerHTML='<div style="padding:18px;color:#fff">Map library did not load. Check your internet connection and reopen the iPad.</div>';return}
+ const a=plan&&plan.dep||airportPoint($('dep').value)||[41.9786,-87.9048],b=plan&&plan.dest||airportPoint($('dest').value)||[40.6413,-73.7781];
+ if(!planMap){planMap=L.map(c,{zoomControl:true,worldCopyJump:true}).setView(a,4);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(planMap);planMap.on('click',e=>{const p=[e.latlng.lat,e.latlng.lng];if(!plan){toast('Load a flight plan first to set route points.');return}plan.dest=p;drawPlanMap()});}
+ planMarkers.forEach(m=>planMap.removeLayer(m));planMarkers=[];
+ if(planLine){planMap.removeLayer(planLine);planLine=null}
+ planMarkers.push(L.marker(a).addTo(planMap).bindPopup('Departure: '+$('dep').value.toUpperCase()));
+ planMarkers.push(L.marker(b).addTo(planMap).bindPopup('Destination: '+$('dest').value.toUpperCase()));
+ planLine=L.polyline([a,b],{color:'#16b8d0',weight:4,dashArray:'8 8'}).addTo(planMap);
+ planMap.fitBounds(L.latLngBounds([a,b]).pad(.18));
 }
 function loadPlan(direct){
  const dc=$('dep').value.trim().toUpperCase(),tc=$('dest').value.trim().toUpperCase(),a=airportPoint(dc),b=airportPoint(tc);
@@ -107,13 +114,13 @@ $('gear').onclick=()=>{gearDown=!gearDown;$('gear').textContent=gearDown?'GEAR D
 $('flaps').onclick=()=>{flaps=(flaps+1)%4;$('flaps').textContent='FLAPS '+[0,10,20,30][flaps]+'°';toast('Flaps set to '+[0,10,20,30][flaps]+' degrees.')};
 $('ap').onclick=()=>{ap=!ap;$('ap').textContent='AP '+(ap?'ON':'OFF');$('ap').classList.toggle('active',ap);toast(ap?'Autopilot simulation engaged.':'Autopilot disconnected.')};
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';toast(paused?'Simulation paused.':'Simulation resumed.')};
-$('reset').onclick=()=>{lat=39.5;lon=-98.35;alt=10668;heading=90;ias=450;vs=0;roll=pitch=rudder=0;throttle=72;speedbrake=trim=0;gearDown=false;flaps=0;ap=false;paused=false;setRange('roll',0);setRange('pitch',0);setRange('throttle',72);setRange('speedbrake',0);setRange('rudder',0);$('gear').textContent='GEAR UP';$('flaps').textContent='FLAPS 0°';$('ap').textContent='AP OFF';$('pause').textContent='Ⅱ PAUSE';toast('Flight reset to cruise over the central United States.')};
+$('reset').onclick=()=>{lat=41.9786;lon=-87.9048;alt=203.6;heading=280;ias=0;vs=0;roll=pitch=rudder=0;throttle=0;speedbrake=trim=0;gearDown=true;flaps=1;ap=false;paused=false;setRange('roll',0);setRange('pitch',0);setRange('throttle',0);setRange('speedbrake',0);setRange('rudder',0);$('gear').textContent='GEAR DOWN';$('flaps').textContent='FLAPS 10°';$('ap').textContent='AP OFF';$('pause').textContent='Ⅱ PAUSE';toast('Reset: parked on the runway at Chicago O’Hare, facing runway heading.')};
 $('fullBtn').onclick=()=>{if(!document.fullscreenElement){document.documentElement.requestFullscreen?.();$('fullBtn').textContent='⛶ Exit full screen'}else{document.exitFullscreen?.();$('fullBtn').textContent='⛶ Full screen'}};
 document.addEventListener('fullscreenchange',()=>{$('fullBtn').textContent=document.fullscreenElement?'⛶ Exit full screen':'⛶ Full screen'});
 document.addEventListener('keydown',e=>{if($('efb').classList.contains('open'))return;const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='a'||k==='arrowleft')setRange('roll',-65);if(k==='d'||k==='arrowright')setRange('roll',65);if(k==='w')setRange('throttle',clamp(throttle+3,0,100));if(k==='s')setRange('throttle',clamp(throttle-3,0,100));if(k==='arrowup')setRange('pitch',35);if(k==='arrowdown')setRange('pitch',-35);if(k==='z')setRange('rudder',-55);if(k==='x')setRange('rudder',55);if(k==='g')$('gear').click();if(k==='f')$('flaps').click();if(k==='p')$('pause').click()});
 document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='a'||k==='d'||k==='arrowleft'||k==='arrowright')setRange('roll',0);if(k==='arrowup'||k==='arrowdown')setRange('pitch',0);if(k==='z'||k==='x')setRange('rudder',0)});
 let dragging=false,lastX=0,lastY=0;const world=$('world');world.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;world.setPointerCapture(e.pointerId)});world.addEventListener('pointermove',e=>{if(!dragging)return;camYaw=clamp(camYaw+(e.clientX-lastX)*.12,-90,90);camPitch=clamp(camPitch+(e.clientY-lastY)*.08,-25,25);lastX=e.clientX;lastY=e.clientY});world.addEventListener('pointerup',()=>{dragging=false});
-window.addEventListener('resize',()=>{if(viewer)viewer.resize()});
+window.addEventListener('resize',()=>{if(viewer)viewer.resize();if(planMap)planMap.invalidateSize()});
 initWorld();updateHud();requestAnimationFrame(frame);
 })();
 </script></body></html>
