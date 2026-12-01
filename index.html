@@ -56,14 +56,17 @@ function toast(t){$('toast').textContent=t;$('toast').style.display='block';clea
 function fmt(v){return Math.round(v).toLocaleString('en-US')}
 function initWorld(){
  if(!window.Cesium){toast('3D globe did not load. Check internet and refresh.');return}
- viewer=new Cesium.Viewer('world',{animation:false,timeline:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,infoBox:false,selectionIndicator:false,shouldAnimate:true,terrainProvider:new Cesium.EllipsoidTerrainProvider(),imageryProvider:new Cesium.UrlTemplateImageryProvider({url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',credit:'© OpenStreetMap contributors',maximumLevel:19})});
+ viewer=new Cesium.Viewer('world',{animation:false,timeline:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,infoBox:false,selectionIndicator:false,shouldAnimate:true,terrainProvider:new Cesium.EllipsoidTerrainProvider(),baseLayer:false});
+ viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',credit:'© OpenStreetMap contributors',maximumLevel:19}));
  viewer.scene.globe.baseColor=Cesium.Color.fromCssColorString('#142330');viewer.scene.globe.show=true;viewer.scene.skyAtmosphere.show=true;viewer.scene.fog.enabled=false;viewer.scene.screenSpaceCameraController.enableZoom=false;viewer.scene.screenSpaceCameraController.enableRotate=false;viewer.scene.screenSpaceCameraController.enableTilt=false;
  updateCamera();
 }
 function updateCamera(){
  if(!viewer)return;
- const pos=Cesium.Cartesian3.fromDegrees(lon,lat,alt+2.2);
- viewer.camera.setView({destination:pos,orientation:{heading:toRad(heading+camYaw),pitch:toRad(-2+camPitch),roll:0}});
+ /* Cesium's ellipsoid provider is a zero-height surface. The sim altitude is MSL, so offset the camera down to a few metres above the flat ellipsoid at the starting airport. */
+ const cameraHeight=Math.max(6,alt-197.6);
+ const pos=Cesium.Cartesian3.fromDegrees(lon,lat,cameraHeight);
+ viewer.camera.setView({destination:pos,orientation:{heading:toRad(heading+camYaw),pitch:toRad(-9+camPitch),roll:0}});
 }
 function updateHud(){
  $('iasHud').textContent=fmt(ias)+' KT';$('altHud').textContent=fmt(alt*3.28084)+' FT';$('hdgHud').textContent=String(Math.round(heading+360)%360).padStart(3,'0')+'°';$('vsHud').textContent=(vs>=0?'+':'')+fmt(vs*196.85)+' FPM';
