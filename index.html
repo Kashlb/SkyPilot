@@ -26,8 +26,8 @@ input[type=range]{width:100%;accent-color:#5ad4e5;min-height:24px;margin:3px 0 7
 <div id="toast"></div>
 <div id="bottom">
  <section class="control"><div class="control-title">FLIGHT CONTROLS</div><label>ROLL / AILERON <output id="rollOut">0%</output></label><input id="roll" type="range" min="-100" max="100" value="0"><label>PITCH / ELEVATOR <output id="pitchOut">0%</output></label><input id="pitch" type="range" min="-100" max="100" value="0"><div class="hint">A / D or ← / → roll • ↑ / ↓ pitch</div></section>
- <section class="control"><div class="control-title">THRUST & SPEED</div><label>THROTTLE <output id="thrOut">72%</output></label><input id="throttle" type="range" min="0" max="100" value="72"><label>SPEED BRAKE <output id="sbOut">0%</output></label><input id="speedbrake" type="range" min="0" max="100" value="0"><div class="hint">W / S adjust thrust • release to hold</div></section>
- <section class="control"><div class="control-title">RUDDER & CONFIGURATION</div><label>RUDDER <output id="rudderOut">0%</output></label><input id="rudder" type="range" min="-100" max="100" value="0"><div class="mini-buttons"><button id="gear">GEAR UP</button><button id="flaps">FLAPS 0°</button><button id="ap">AP OFF</button></div><div class="hint">Z / X rudder • G gear • F flaps</div></section>
+ <section class="control"><div class="control-title">THRUST & SPEED</div><label>THROTTLE <output id="thrOut">72%</output></label><input id="throttle" type="range" min="0" max="100" value="0"><label>SPEED BRAKE <output id="sbOut">0%</output></label><input id="speedbrake" type="range" min="0" max="100" value="0"><div class="hint">W / S adjust thrust • release to hold</div></section>
+ <section class="control"><div class="control-title">RUDDER & CONFIGURATION</div><label>RUDDER <output id="rudderOut">0%</output></label><input id="rudder" type="range" min="-100" max="100" value="0"><div class="mini-buttons"><button id="gear">GEAR DOWN</button><button id="flaps">FLAPS 10°</button><button id="ap">AP OFF</button></div><div class="hint">Z / X rudder • G gear • F flaps</div></section>
  <section class="control"><div class="control-title">FLIGHT INFORMATION</div><div class="leverrow"><div><label>VERTICAL TRIM</label><input id="trim" type="range" min="-50" max="50" value="0"></div><div><label>VIEW ZOOM</label><input id="zoom" type="range" min="60" max="150" value="100"></div></div><div class="mini-buttons"><button id="pause">Ⅱ PAUSE</button><button id="reset">RESET FLIGHT</button></div><div class="hint">Mouse / touch drag to look around • start on runway • simulated flight model</div></section>
 </div>
 <div id="efb"><div class="efbhead"><div><strong>SKYPILOT • ELECTRONIC FLIGHT BAG</strong><div style="font-size:10px;color:#a9bdcb">Flight planning • route • navigation</div></div><button id="closeEfb">✕ Close iPad</button></div><div class="efbbody"><div class="efbform">
@@ -49,8 +49,8 @@ const $=id=>document.getElementById(id);
 const airports={
 KORD:[41.9786,-87.9048],KJFK:[40.6413,-73.7781],KLAX:[33.9416,-118.4085],KDEN:[39.8561,-104.6737],KDFW:[32.8998,-97.0403],KATL:[33.6407,-84.4277],KSFO:[37.6213,-122.379],KSEA:[47.4502,-122.3088],KMIA:[25.7959,-80.287],KBOS:[42.3656,-71.0096],KMSP:[44.8848,-93.2223],KDTW:[42.2162,-83.3554],KPHX:[33.4342,-112.0116],KLAS:[36.084,-115.1537],KCLT:[35.214,-80.9431],KIAH:[29.9902,-95.3368],KSTL:[38.7487,-90.37],KMSY:[29.9934,-90.258],KPDX:[45.5898,-122.5951],KJAX:[30.4941,-81.6879],KMDW:[41.7868,-87.7522],KOMA:[41.3032,-95.8941],KDSM:[41.534,-93.6631],KCID:[41.8847,-91.7108],KALO:[42.5571,-92.4003],KGRB:[44.4851,-88.1296],KDLH:[46.8421,-92.1936],KRIC:[37.5052,-77.3197],KDCA:[38.8512,-77.0402],KIAD:[38.9531,-77.4565],KPHL:[39.8721,-75.2411],KEWR:[40.6895,-74.1745],KBWI:[39.1774,-76.6684],KSAN:[32.7338,-117.1933],KSJC:[37.3626,-121.929],KSLC:[40.7899,-111.9791],KABQ:[35.0402,-106.609],KBOI:[43.5644,-116.2228],KANC:[61.1744,-149.996],PHNL:[21.3187,-157.9225],EGLL:[51.47,-.4543],LFPG:[49.0097,2.5479],RJTT:[35.5494,139.7798],YSSY:[-33.9399,151.1753]
 };
-let viewer,planMap,planLine=null,planMarker=null;
-let lat=41.9786,lon=-87.9048,alt=203.6,heading=280,ias=0,vs=0,roll=0,pitch=0,rudder=0,throttle=0,speedbrake=0,trim=0,gearDown=true,flaps=1,paused=false,ap=false,simSeconds=0,plan=null,camYaw=0,camPitch=0,lastFrame=0,planMap=null,planLine=null,planMarkers=[];
+let viewer,planMap=null,planLine=null,planMarkers=[];
+let lat=41.9786,lon=-87.9048,alt=203.6,heading=280,ias=0,vs=0,roll=0,pitch=0,rudder=0,throttle=0,speedbrake=0,trim=0,gearDown=true,flaps=1,paused=false,ap=false,simSeconds=0,plan=null,camYaw=0,camPitch=0,lastFrame=0;
 const toRad=d=>d*Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.display='none',2600)}
 function fmt(v){return Math.round(v).toLocaleString('en-US')}
@@ -88,7 +88,7 @@ function flightStep(dt){
 }
 function frame(t){if(!lastFrame)lastFrame=t;const dt=Math.min(.1,(t-lastFrame)/1000);lastFrame=t;flightStep(dt);requestAnimationFrame(frame)}
 function airportPoint(code){return airports[code.toUpperCase()]||null}
-function openEfb(){ $('efb').classList.add('open');setTimeout(()=>{drawPlanMap();if(planMap)planMap.invalidateSize()},120)}
+function openEfb(){ $('efb').classList.add('open');toast('Flight planning iPad opened.');setTimeout(()=>{try{drawPlanMap();if(planMap)planMap.invalidateSize()}catch(err){$('planMap').textContent='Map error: '+String(err.message||err)}},180)}
 function drawPlanMap(){
  const c=$('planMap');if(!window.L){c.innerHTML='<div style="padding:18px;color:#fff">Map library did not load. Check your internet connection and reopen the iPad.</div>';return}
  const a=plan&&plan.dep||airportPoint($('dep').value)||[41.9786,-87.9048],b=plan&&plan.dest||airportPoint($('dest').value)||[40.6413,-73.7781];
@@ -108,7 +108,7 @@ function loadPlan(direct){
  $('planSummary').innerHTML='ROUTE: '+dc+' → '+tc+'<br>GREAT-CIRCLE DISTANCE: '+fmt(dist)+' NM<br>CRUISE ALTITUDE: '+fmt(plan.altitude)+' FT<br>PLANNED SPEED: '+fmt(plan.speed)+' KT<br>EST. ENROUTE TIME: '+(dist/plan.speed).toFixed(1)+' HR<br>NOTES: '+(plan.notes||'—');
  drawPlanMap();if(direct){heading=(Math.atan2((b[1]-lon)*Math.cos(toRad(lat)),b[0]-lat)*180/Math.PI+360)%360;toast('Direct-to course set toward '+tc+'.')}else toast('Flight plan loaded. You can engage autopilot to follow the route.');
 }
-$('efbToggle').onclick=openEfb;$('closeEfb').onclick=()=>$('efb').classList.remove('open');$('loadPlan').onclick=()=>loadPlan(false);$('directPlan').onclick=()=>loadPlan(true);
+$('efbToggle').addEventListener('click',openEfb);$('closeEfb').addEventListener('click',()=>$('efb').classList.remove('open'));$('loadPlan').onclick=()=>loadPlan(false);$('directPlan').onclick=()=>loadPlan(true);
 ['roll','pitch','throttle','speedbrake','rudder','trim','zoom'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='roll')roll=+$('roll').value;if(id==='pitch')pitch=+$('pitch').value;if(id==='throttle')throttle=+$('throttle').value;if(id==='speedbrake')speedbrake=+$('speedbrake').value;if(id==='rudder')rudder=+$('rudder').value;if(id==='trim')trim=+$('trim').value;if(id==='zoom'&&viewer){viewer.camera.frustum.fov=toRad(55*100/+$('zoom').value)}}));
 $('gear').onclick=()=>{gearDown=!gearDown;$('gear').textContent=gearDown?'GEAR DOWN':'GEAR UP';toast('Landing gear '+(gearDown?'extended':'retracted')+'.')};
 $('flaps').onclick=()=>{flaps=(flaps+1)%4;$('flaps').textContent='FLAPS '+[0,10,20,30][flaps]+'°';toast('Flaps set to '+[0,10,20,30][flaps]+' degrees.')};
