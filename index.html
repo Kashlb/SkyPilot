@@ -21,13 +21,28 @@
 .radio-action input{min-width:0}
 .radio-help{font-size:10px;color:var(--muted);margin-top:7px}
 @media(max-width:500px){.cockpit-panel{gap:4px;padding:0 6px 8px}.cockpit-gauge{border-width:3px}.cockpit-gauge strong{font-size:15px}.windshield{height:145px}}
+
+#setupView{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#1b3a51,#08111d 65%)}
+.setup-card{width:min(760px,100%);background:#101e2d;border:1px solid #35536a;border-radius:18px;overflow:hidden;box-shadow:0 24px 70px #0008}
+.setup-hero{padding:26px;background:linear-gradient(120deg,#183c53,#0d1b2a);border-bottom:1px solid #35536a}
+.setup-hero h1{font-size:clamp(25px,5vw,38px);margin:8px 0}.setup-hero p{color:#b4c9d8;margin:0;max-width:570px}
+.setup-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px}
+.setup-field label{display:block;color:#b4c9d8;font-size:12px;margin-bottom:6px}
+.setup-field small{display:block;color:#8199aa;font-size:10px;margin-top:5px}
+.setup-actions{padding:0 22px 22px}.launch-btn{width:100%;padding:15px;font-size:16px;font-weight:800;letter-spacing:.5px}
+.setup-note{font-size:11px;color:#91a8ba;margin-top:12px}
+.windshield{background:linear-gradient(#6da4c6,#b4d2dc 49%,#d8d6bd 50%,#71956f);transition:background .15s}
+.windshield .horizon{position:absolute;left:-15%;right:-15%;top:49%;height:55%;background:linear-gradient(#d9d4b9 0%,#9caa82 45%,#607c5e 100%);transform-origin:50% 0%;border-top:3px solid #edf0dc;box-shadow:0 -6px 24px #fff6}
+.windshield .nose{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:74px solid transparent;border-right:74px solid transparent;border-bottom:38px solid #263b49;filter:drop-shadow(0 -3px 4px #0008)}
+.windshield .nose:after{content:"";position:absolute;left:-45px;top:25px;width:90px;height:8px;background:#587082;border-radius:50%}
+@media(max-width:600px){.setup-fields{grid-template-columns:1fr;padding:16px}.setup-hero{padding:20px}.setup-actions{padding:0 16px 18px}}
 </style>
 </head>
 <body>
-<header class="top"><div><div class="brand">✈ <span>SKY</span>PILOT</div><div class="sub">FLIGHT SIMULATOR • TRAINING SANDBOX</div></div><div class="status"><span class="pill"><i class="dot"></i><span id="flightState">PARKED</span></span><span class="pill" id="clock">SIM 12:00</span><button id="hangarNav">⌂ Hangar</button></div></header>
-<div id="simView">
+<header class="top"><div><div class="brand">✈ <span>SKY</span>PILOT</div><div class="sub">FLIGHT SIMULATOR • TRAINING SANDBOX</div></div><div class="status"><span class="pill"><i class="dot"></i><span id="flightState">SETUP</span></span><span class="pill" id="callsignBadge">N172SP</span><span class="pill" id="clock">SIM 12:00</span><button id="hangarNav">⌂ Hangar</button></div></header>
+<div id="setupView"><section class="setup-card"><div class="setup-hero"><div class="sub">SKYPILOT • FLIGHT CONFIGURATION</div><h1>Prepare your flight</h1><p>Choose your small aircraft, give it an aircraft ID, and select where your virtual flight begins. When you're ready, launch into the pilot seat.</p></div><div class="setup-fields"><div class="setup-field"><label for="setupAircraft">AIRCRAFT</label><select id="setupAircraft"><option value="Cessna 172">Cessna 172 — single-engine trainer</option><option value="Piper PA-28">Piper PA-28 — single-engine aircraft</option></select><small>Small-aircraft game mode.</small></div><div class="setup-field"><label for="aircraftId">AIRCRAFT ID / CALLSIGN</label><input id="aircraftId" type="text" maxlength="8" value="N172SP" placeholder="Example: N172SP" autocomplete="off"><small>Choose 2–8 letters or numbers for your aircraft's identity in the simulator.</small></div><div class="setup-field"><label for="setupAirport">STARTING AIRPORT</label><select id="setupAirport"><option value="KJFK">KJFK — New York</option><option value="KLAX">KLAX — Los Angeles</option><option value="KORD">KORD — Chicago</option><option value="KSEA">KSEA — Seattle</option><option value="KSFO">KSFO — San Francisco</option><option value="KDFW">KDFW — Dallas/Fort Worth</option><option value="EGLL">EGLL — London Heathrow</option><option value="LFPG">LFPG — Paris CDG</option><option value="RJTT">RJTT — Tokyo Haneda</option><option value="YSSY">YSSY — Sydney</option></select><small>Your aircraft will start parked at this location in the game.</small></div><div class="setup-field"><label for="setupWeather">SIMULATED WEATHER</label><select id="setupWeather"><option value="0">Clear skies</option><option value="1">Light breeze</option><option value="2">Gusty conditions</option></select><small>Weather is a visual game setting only.</small></div></div><div class="setup-actions"><button class="primary launch-btn" id="launchSimulator">✈ LAUNCH FLIGHT SIMULATOR</button><div class="setup-note">This is an educational game, not a real aircraft trainer. Its controls, aircraft ID, radio and flight model are simulated.</div><div id="setupError" class="radio-help" aria-live="polite"></div></div></section></div><div id="simView" class="hidden">
 <div class="layout">
-<main class="main"><section class="cockpit"><div class="panelhead"><h2>First-person cockpit view</h2><span class="pill">PILOT SEAT</span></div><div class="windshield"><span class="wind-label">SKYPILOT • COCKPIT VIEW</span></div><div class="cockpit-panel"><div class="cockpit-gauge"><div><strong id="cockpitSpeed">0</strong><span>AIRSPEED</span></div></div><div class="cockpit-gauge"><div><strong id="cockpitAlt">0</strong><span>ALTITUDE</span></div></div><div class="cockpit-gauge"><div><strong id="cockpitHdg">090</strong><span>HEADING</span></div></div><div class="cockpit-gauge"><div><strong id="cockpitVs">0</strong><span>VERT SPEED</span></div></div></div></section>
+<main class="main"><section class="cockpit"><div class="panelhead"><h2 id="cockpitTitle">Pilot seat • N172SP</h2><span class="pill">PILOT SEAT</span></div><div class="windshield" id="windshield"><div class="horizon" id="horizon"></div><div class="nose"></div><span class="wind-label">SKYPILOT • COCKPIT VIEW</span></div><div class="cockpit-panel"><div class="cockpit-gauge"><div><strong id="cockpitSpeed">0</strong><span>AIRSPEED</span></div></div><div class="cockpit-gauge"><div><strong id="cockpitAlt">0</strong><span>ALTITUDE</span></div></div><div class="cockpit-gauge"><div><strong id="cockpitHdg">090</strong><span>HEADING</span></div></div><div class="cockpit-gauge"><div><strong id="cockpitVs">0</strong><span>VERT SPEED</span></div></div></div></section>
 <section class="panel"><div class="panelhead"><h2>World map & navigation</h2><div class="tabs"><button class="tab active" data-layer="street">Map</button><button class="tab" data-layer="satellite">Satellite</button></div></div><div id="map"></div><div class="maptools"><select id="airportSelect" style="max-width:210px"><option value="KJFK">KJFK — New York</option><option value="KLAX">KLAX — Los Angeles</option><option value="KORD">KORD — Chicago</option><option value="KSEA">KSEA — Seattle</option><option value="KSFO">KSFO — San Francisco</option><option value="KDFW">KDFW — Dallas/Fort Worth</option><option value="EGLL">EGLL — London Heathrow</option><option value="LFPG">LFPG — Paris CDG</option><option value="RJTT">RJTT — Tokyo Haneda</option><option value="YSSY">YSSY — Sydney</option></select><button id="spawn">Set aircraft here</button><button id="routeBtn">Plan route</button><button id="centerBtn">Center aircraft</button><button id="weatherBtn">Weather: clear</button></div></section>
 <div class="instrument-grid">
 <div class="instrument"><div class="label">AIRSPEED</div><div class="dial"><span id="ias">0</span></div><div class="label">KNOTS (SIM)</div></div>
@@ -40,7 +55,7 @@
 <div><div class="row"><label>Throttle</label><output id="thrOut">0%</output></div><input id="throttle" type="range" min="0" max="100" value="0"><div class="row"><label>Flaps</label><output id="flapOut">0°</output></div><input id="flaps" type="range" min="0" max="3" value="0"><div class="row"><label>Trim</label><output id="trimOut">0%</output></div><input id="trim" type="range" min="-100" max="100" value="0"></div></div><div class="btnrow" style="margin-top:12px"><button id="engine">⚡ Start engine</button><button id="brakes" class="warn">Parking brake: ON</button><button id="gear">Landing gear: DOWN</button><button id="reset">Reset flight</button></div></div></section>
 </main>
 <aside class="side">
-<section class="panel"><div class="panelhead"><h2>Aircraft</h2><span class="muted">FLEET</span></div><div class="section"><select id="aircraft"><option value="Cessna 172">Cessna 172 — Trainer</option><option value="Piper PA-28">Piper PA-28 — Single engine</option><option value="Airbus A320">Airbus A320 — Airliner</option><option value="Boeing 737">Boeing 737 — Airliner</option></select><p class="muted" style="font-size:11px">Aircraft handling is simplified for this game. Performance varies by selection.</p></div></section>
+<section class="panel"><div class="panelhead"><h2>Aircraft</h2><span class="muted">FLEET</span></div><div class="section"><div class="row"><label>Aircraft ID</label><strong id="aircraftIdDisplay" style="color:var(--cyan)">N172SP</strong></div><select id="aircraft"><option value="Cessna 172">Cessna 172 — Trainer</option><option value="Piper PA-28">Piper PA-28 — Single engine</option><option value="Airbus A320">Airbus A320 — Airliner</option><option value="Boeing 737">Boeing 737 — Airliner</option></select><p class="muted" style="font-size:11px">Aircraft handling is simplified for this game. Performance varies by selection.</p></div></section>
 <section class="panel"><div class="panelhead"><h2>Preflight checklist</h2><span id="checkCount" class="muted">0 / 8</span></div><div class="section checklist" id="checklist">
 <label><input type="checkbox"> Exterior walkaround complete</label><label><input type="checkbox"> Fuel quantity checked</label><label><input type="checkbox"> Flight controls checked</label><label><input type="checkbox"> Instruments powered</label><label><input type="checkbox"> Doors and windows secured</label><label><input type="checkbox"> Flaps configured</label><label><input type="checkbox"> Parking brake checked</label><label><input type="checkbox"> Ready for simulated taxi</label>
 <div class="btnrow"><button id="checkAll">Mark all complete</button><button id="clearChecks">Clear</button></div></div></section>
@@ -69,6 +84,7 @@ let pitch=+$('elevator').value/100,roll=+$('ailerons').value/100,yaw=+$('rudder'
 heading+=(roll*26+yaw*18)*dt;heading=(heading+360)%360;
 let airborne=speed>45&&altitude>0;let lift=Math.max(0,(speed-35)/75);vs=engineOn&&!brake?(pitch*1500+trim*250+(lift-0.6)*250):0;
 if(engineOn&&!brake&&speed>50&&pitch>0.05){altitude=Math.max(1,altitude+Math.max(vs,100)*dt/60);}else if(altitude>0){altitude=Math.max(0,altitude+Math.min(vs,-100)*dt/60);}if(altitude>30)setStatus('AIRBORNE');else setStatus(speed>2?'TAXI':'PARKED');
+const horizon=$('horizon');if(horizon){let bank=+$('ailerons').value;let pitchView=+$('elevator').value;horizon.style.transform='rotate('+(-bank*.18)+'deg) translateY('+(pitchView*.22)+'px)';}
 if(speed>3){let nm=speed*dt/3600;let rad=heading*Math.PI/180;let dLat=nm*Math.cos(rad)/60;let dLng=nm*Math.sin(rad)/(60*Math.max(.2,Math.cos(lat*Math.PI/180)));lat+=dLat;lng+=dLng;distance+=nm;planeMarker.setLatLng([lat,lng]);}
 if(routeTarget&&Math.hypot((lat-routeTarget[0])*60,(lng-routeTarget[1])*60*Math.cos(lat*Math.PI/180))<2){log('Destination reached in the simulator.','good');routeTarget=null;}
 update();requestAnimationFrame(move);}
@@ -109,7 +125,30 @@ $('keypad').querySelectorAll('button:not(#pinClear)').forEach(b=>b.onclick=()=>{
 $('pinClear').onclick=()=>$('pinEntry').value='';$('keypad').querySelector('button:nth-child(10)').onclick=()=>$('pinEntry').value=$('pinEntry').value.slice(0,-1);
 $('setupPin').onclick=()=>{let p=$('pinEntry').value;if(p.length<4||p.length>8){$('pinMessage').textContent='Choose a code between 4 and 8 digits first.';return}localStorage.setItem('skypilot_hangar_pin',p);$('pinEntry').value='';$('pinMessage').textContent='Hangar code saved in this browser. Now unlock the hangar.'};
 $('unlock').onclick=()=>{let p=$('pinEntry').value,saved=localStorage.getItem('skypilot_hangar_pin');if(!saved){$('pinMessage').textContent='Set a code first.';return}if(p!==saved){$('pinMessage').textContent='Incorrect code. Try again.';$('pinEntry').value='';return}$('pinEntry').value='';$('pinMessage').textContent='Access granted.';$('hangarContent').innerHTML='<div class="hangaricon">✈️</div><h2>Welcome to your hangar</h2><p>Your virtual aircraft collection is ready.</p><div class="hangargrid"><div class="aircraft-card"><strong>🛩 Cessna 172</strong><small>Single-engine trainer</small></div><div class="aircraft-card"><strong>🛫 Airbus A320</strong><small>Passenger jet</small></div><div class="aircraft-card"><strong>✈ Boeing 737</strong><small>Passenger jet</small></div></div><p><button id="lockHangar">🔒 Lock hangar</button> <button id="changeCode">Change access code</button></p>';$('lockHangar').onclick=()=>location.reload();$('changeCode').onclick=()=>{localStorage.removeItem('skypilot_hangar_pin');location.reload()}};
-if(!window.L){$('map').innerHTML='<div style="padding:30px;color:white">Map library did not load. Check your internet connection and refresh.</div>'}else initMap();update();requestAnimationFrame(move);
+
+let aircraftCallsign='N172SP';
+$('launchSimulator').onclick=()=>{
+ const ident=$('aircraftId').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(ident.length<2||ident.length>8){$('setupError').textContent='Enter an aircraft ID between 2 and 8 letters or numbers.';return}
+ aircraftCallsign=ident;
+ $('aircraftId').value=ident;
+ $('callsignBadge').textContent=ident;
+ $('aircraftIdDisplay').textContent=ident;
+ $('cockpitTitle').textContent='Pilot seat • '+ident;
+ $('aircraft').value=$('setupAircraft').value;
+ $('airportSelect').value=$('setupAirport').value;
+ weather=Number($('setupWeather').value);
+ $('weatherBtn').textContent='Weather: '+['clear','breezy','gusty'][weather];
+ const p=airports[$('setupAirport').value];lat=p[0];lng=p[1];heading=90;altitude=speed=vs=distance=0;engineOn=false;brake=true;gear=true;
+ $('engine').textContent='⚡ Start engine';$('brakes').textContent='Parking brake: ON';$('gear').textContent='Landing gear: DOWN';
+ $('throttle').value=0;$('thrOut').textContent='0%';
+ $('setupView').classList.add('hidden');$('simView').classList.remove('hidden');
+ if(planeMarker){planeMarker.setLatLng(p);map.setView(p,7);setTimeout(()=>map.invalidateSize(),100)}
+ log('Aircraft '+aircraftCallsign+' ready at '+$('setupAirport').value+'. Welcome to the pilot seat.','good');
+ update();
+};
+$('aircraft').addEventListener('change',()=>{if($('setupAircraft'))$('setupAircraft').value=$('aircraft').value});
+\nif(!window.L){$('map').innerHTML='<div style="padding:30px;color:white">Map library did not load. Check your internet connection and refresh.</div>'}else initMap();update();requestAnimationFrame(move);
 })();
 </script>
 </body></html>
